@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Book Ticket | BusGo{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="tag">COMPLETE YOUR BOOKING</p><h1>Book your seat</h1></div>
+<div class="booking-layout">
+  <section class="card">
+    <h2>{{ bus.bus_name }}</h2>
+    <p class="route">{{ bus.source }} → {{ bus.destination }}</p>
+    <div class="trip-info"><div><small>DATE</small><strong>{{ bus.travel_date }}</strong></div><div><small>DEPARTURE</small><strong>{{ bus.departure }}</strong></div><div><small>ARRIVAL</small><strong>{{ bus.arrival }}</strong></div><div><small>FARE</small><strong>₹{{ bus.price }}</strong></div></div>
+    <h3>Select a seat</h3>
+    <div class="seat-grid">
+      {% for seat in range(1, bus.total_seats + 1) %}
+        {% if seat in booked_seats %}<span class="seat booked">{{ seat }}</span>
+        {% else %}<label class="seat-option"><input type="radio" name="seat_number" value="{{ seat }}" form="booking-form" required><span class="seat">{{ seat }}</span></label>{% endif %}
+      {% endfor %}
+    </div>
+    <div class="legend"><span>□ Available</span><span>■ Selected</span><span>▧ Booked</span></div>
+  </section>
+  <form class="card passenger" id="booking-form" method="POST">
+    <h2>Passenger details</h2>
+    <label>Full name<input name="passenger_name" placeholder="Enter your name" required></label>
+    <label>Email address<input type="email" name="email" placeholder="Enter your email" required></label>
+    <p class="total">Total fare <strong>₹{{ bus.price }}</strong></p>
+    <button class="btn wide" type="submit">Confirm booking</button>
+    <p class="small-note">This is a demo application. No payment is collected.</p>
+  </form>
+</div>
+{% endblock %}

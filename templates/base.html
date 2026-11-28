@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}BusGo{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header class="navbar">
+  <a class="logo" href="{{ url_for('index') }}">🚌 BusGo</a>
+  <nav><a href="{{ url_for('index') }}">Search buses</a><a href="{{ url_for('my_bookings') }}">My bookings</a></nav>
+</header>
+<main class="container">
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div class="messages">{% for message in messages %}<p>{{ message }}</p>{% endfor %}</div>{% endif %}
+  {% endwith %}
+  {% block content %}{% endblock %}
+</main>
+<footer>BusGo · Cloud-Based Bus Ticket Reservation System · CodSoft Task 3</footer>
+</body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}Search Buses | BusGo{% endblock %}
+{% block content %}
+<section class="hero">
+  <p class="tag">TRAVEL MADE SIMPLE</p>
+  <h1>Your journey, <span>just a click away.</span></h1>
+  <p class="sub">Search buses, choose your seat and book your ticket online.</p>
+</section>
+<section class="card search-card">
+  <h2>Find your bus</h2>
+  <form method="GET" action="{{ url_for('index') }}" class="search-form">
+    <label>From<input name="source" placeholder="e.g. Kolkata" value="{{ source }}" required></label>
+    <label>To<input name="destination" placeholder="e.g. Durgapur" value="{{ destination }}" required></label>
+    <label>Travel date<input type="date" name="travel_date" value="{{ travel_date }}" required></label>
+    <button class="btn" type="submit">Search buses →</button>
+  </form>
+  <p class="small-note">Try the sample route: Kolkata → Durgapur on 01 December 2026.</p>
+</section>
+{% if buses is not none and (source or destination or travel_date) %}
+<section class="results">
+  <h2>Available buses</h2>
+  {% if buses %}
+    {% for bus in buses %}
+    <article class="bus-card">
+      <div><h3>{{ bus.bus_name }}</h3><p>{{ bus.source }} → {{ bus.destination }}</p></div>
+      <div><strong>{{ bus.departure }}</strong><p class="muted">Departure</p></div>
+      <div><strong>{{ bus.arrival }}</strong><p class="muted">Arrival</p></div>
+      <div><strong>₹{{ bus.price }}</strong><p class="muted">{{ bus.available_seats }} seats left</p></div>
+      {% if bus.available_seats > 0 %}<a class="btn" href="{{ url_for('book', bus_id=bus.id) }}">Book now</a>
+      {% else %}<span class="sold">Sold out</span>{% endif %}
+    </article>
+    {% endfor %}
+  {% else %}
+    <div class="card empty">No buses found. Try Kolkata to Durgapur for 01 December 2026.</div>
+  {% endif %}
+</section>
+{% endif %}
+<section class="features">
+  <div><span>01</span><h3>Search routes</h3><p>Find buses for your journey.</p></div>
+  <div><span>02</span><h3>Choose a seat</h3><p>Select from available seats.</p></div>
+  <div><span>03</span><h3>Book online</h3><p>Save and manage your booking.</p></div>
+</section>
+{% endblock %}

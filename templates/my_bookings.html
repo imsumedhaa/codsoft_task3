@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}My Bookings | BusGo{% endblock %}
+{% block content %}
+<div class="page-heading"><p class="tag">YOUR TRAVEL DETAILS</p><h1>My bookings</h1><p class="sub">Enter the email used during booking to view your tickets.</p></div>
+<form class="card lookup" method="GET">
+  <label>Email address<input type="email" name="email" value="{{ email }}" placeholder="you@example.com" required></label>
+  <button class="btn" type="submit">Find bookings</button>
+</form>
+{% if email %}
+  <section class="results">
+  {% if bookings %}
+    {% for booking in bookings %}
+    <article class="booking-item">
+      <div><h3>{{ booking.bus_name }}</h3><p>{{ booking.source }} → {{ booking.destination }}</p></div>
+      <div><small>DATE</small><strong>{{ booking.travel_date }}</strong></div>
+      <div><small>SEAT</small><strong>{{ booking.seat_number }}</strong></div>
+      <div><small>PASSENGER</small><strong>{{ booking.passenger_name }}</strong></div>
+      <div><strong>₹{{ booking.price }}</strong>
+        <form method="POST" action="{{ url_for('cancel_booking', booking_id=booking.id) }}" onsubmit="return confirm('Cancel this booking?')">
+          <input type="hidden" name="email" value="{{ email }}"><button class="cancel" type="submit">Cancel ticket</button>
+        </form>
+      </div>
+    </article>
+    {% endfor %}
+  {% else %}<div class="card empty">No bookings found for this email address.</div>{% endif %}
+  </section>
+{% endif %}
+{% endblock %}
